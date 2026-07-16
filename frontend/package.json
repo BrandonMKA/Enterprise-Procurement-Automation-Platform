@@ -1,0 +1,113 @@
+{
+  "name": "pdf-reviewer",
+  "version": "1.0.0",
+  "description": "TE Connectivity Extractor Desktop App",
+  "main": "electron/main.js",
+  "author": "Brandon Aulac",
+  "license": "MIT",
+
+
+  "scripts": {
+    "dev": "concurrently -k \"vite --host 127.0.0.1 --port 5173\" \"wait-on http://127.0.0.1:5173 && electronmon .\"", 
+    "start": "electron .",
+
+    "build": "vite build",
+
+    "dist": "npm run build && electron-builder",
+
+    "dist:mac": "npm run build && electron-builder --mac",
+    "dist:win": "npm run build && electron-builder --win",
+
+    "publish": "npm run build && electron-builder --publish always"
+  },
+
+
+  "dependencies": {
+    "@emotion/react": "^11.13.3",
+    "@emotion/styled": "^11.13.0",
+    "@mui/icons-material": "^6.1.6",
+    "@mui/material": "^6.1.6",
+    "@mui/x-date-pickers": "^8.27.2",
+    "date-fns": "^4.1.0",
+    "electron-updater": "^6.8.3",
+    "pdfjs-dist": "^4.7.76",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.0"
+  },
+
+
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "concurrently": "^9.0.1",
+    "cross-env": "^7.0.3",
+    "electron": "^41.1.0",
+    "electron-builder": "^26.8.1",
+    "electronmon": "^2.0.3",
+    "vite": "^7.3.1",
+    "wait-on": "^8.0.0"
+  },
+
+
+  "build": {
+    "asar": true,
+    "appId": "com.teconnectivity.pdfreviewer",
+    "productName": "TE Connectivity Extractor",
+
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+
+
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+
+    "extraResources": [
+      {
+        "from": "../backend/dist/te-backend",
+        "to": "te-backend",
+        "filter": [
+          "**/*",
+          "!**/__pycache__/**",
+          "!**/*.pyc",
+          "!**/.DS_Store"
+        ]
+      }
+    ],
+
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "BrandonMKA",
+        "repo": "TEConnectivity"
+      }
+    ],
+
+    "mac": {
+      "icon": "build/icon.icns",
+      "target": "dmg",
+      "category": "public.app-category.developer-tools"
+    },
+
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

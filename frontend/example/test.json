@@ -1,0 +1,36 @@
+{
+  "Quote Number": "1629142-0000-QUO-01",
+  "PO Number": "",
+  "Date": "March 4, 2025",
+  "Customer": "TE Connectivity Corporation",
+  "Line Items": [
+    {
+      "Item": "Tyrian Fiber Router & Coater",
+      "Quantity": "1"
+    },
+    {
+      "Item": "Packaging & Shipment",
+      "Quantity": "1"
+    },
+    {
+      "Item": "Installation, SAT & Training",
+      "Quantity": "1"
+    },
+    {
+      "Item": "Tyrian Fiber Router (Additional, only applicable when ordered together and realised in same run as main machine up to and including FAT)",
+      "Quantity": "1"
+    },
+    {
+      "Item": "Tyrian Fiber Coater (Additional, only applicable when ordered together and realised in same run as main machine up to and including FAT)",
+      "Quantity": "1"
+    },
+    {
+      "Item": "Packaging & Shipment (Additional, only applicable when ordered together and realised in same run as main machine up to and including FAT)",
+      "Quantity": "1"
+    },
+    {
+      "Item": "Installation & SAT (Additional, only applicable when ordered together and realised in same run as main machine up to and including FAT)",
+      "Quantity": "1"
+    }
+  ]
+}

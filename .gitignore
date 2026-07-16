@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+frontend/node_modules/
+backend/__pycache__/
+
+# build outputs
+frontend/dist/
+backend/.cache/
+
+# OS / tooling junk
+.DS_Store
+__MACOSX/
+
+# python
+.venv/
+backend/.venv/
+**/__pycache__/
+*.py[cod]
+
+*.log
+.pytest_cache/
+.mypy_cache/frontend/release/
+frontend/dist/
+frontend/release/
+frontend/dist/
+frontend/release/
+frontend/dist/
+
+#Debugging outputs
+debug_outputs/
