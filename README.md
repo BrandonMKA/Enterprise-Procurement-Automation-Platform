@@ -1,4 +1,4 @@
-# 📄 TE Connectivity PDF Reviewer & Extractor
+# 📄 Enterprtise Procurement Automation Platform
 
 A full-stack desktop application for extracting structured data from supplier quote PDFs using a hybrid pipeline of **OCR, rule-based parsing, and optional LLaMA refinement**.
 
