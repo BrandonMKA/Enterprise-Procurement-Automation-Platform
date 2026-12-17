@@ -1,4 +1,4 @@
-# 📄 Enterprtise Procurement Automation Platform
+# Enterprise Procurement Automation Platform
 
 A full-stack desktop application for extracting structured data from supplier quote PDFs using a hybrid pipeline of **OCR, rule-based parsing, and optional LLaMA refinement**.
 
@@ -164,7 +164,7 @@ This launches:
 
 ---
 
-## 🧠 Extraction Pipeline
+## Extraction Pipeline
 
 1. PDF classification (digital vs scanned)  
 2. Text extraction (PyMuPDF / OCR)  
@@ -172,15 +172,36 @@ This launches:
 4. Optional LLaMA refinement  
 5. Validation and structured JSON output  
 
+```mermaid
+flowchart LR
+    A[Supplier PDF] --> B{Digital text available?}
+    B -->|Yes| C[PyMuPDF text extraction]
+    B -->|No| D[Tesseract OCR]
+    C --> E[Rule-based parsing]
+    D --> E
+    E --> F{Optional refinement?}
+    F -->|Yes| G[Local LLaMA refinement]
+    F -->|No| H[Validation]
+    G --> H
+    H --> I[Structured JSON]
+    I --> J[Editable review]
+    J --> K[CSV export]
+    J --> L[Order tracking and storage]
+```
+
+The diagram summarizes the documented extraction and downstream review workflow; optional refinement is not required for every document.
+
 ---
 
 ## 📊 Example Output
 
+Illustrative synthetic quote data (not an actual supplier document):
+
 ```json
 {
-  "supplier": "TE Connectivity",
+  "supplier": "Example Industrial Supplies",
   "quote_id": "Q-12345",
-  "total_cost": 1520.50,
+  "total_cost": 152.50,
   "line_items": [
     {
       "part_number": "ABC123",
