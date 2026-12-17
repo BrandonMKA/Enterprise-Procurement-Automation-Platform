@@ -2,6 +2,10 @@
 
 A full-stack desktop application for extracting structured data from supplier quote PDFs using a hybrid pipeline of **OCR, rule-based parsing, and optional LLaMA refinement**.
 
+![Illustrative procurement document-to-data workflow cover](TE_Procurement_Project_Cover.webp)
+
+*Portfolio illustration, not an application screenshot. Developed as a University of Connecticut team project; all example values shown here are fictional.*
+
 ---
 
 ## 🚀 Overview
@@ -28,11 +32,11 @@ The system combines deterministic parsing with optional AI refinement to balance
   - Supplier & customer info  
   - Quote metadata  
   - Line items  
-  - Pricing & totals  
+  - Quote-level fields for human review (cost intentionally blank on extraction)  
 - ✏️ Editable extracted data  
 - 💾 Order tracking & storage  
-- 📊 CSV export  
-- 📧 Email generation from extracted data  
+- 📊 CSV export of filtered tracking records  
+- 📧 Editable email drafts from extracted data  
 
 ---
 
@@ -47,6 +51,10 @@ The system combines deterministic parsing with optional AI refinement to balance
 - SQLAlchemy  
 
 ### Extraction Pipeline
+
+![Repository-based architecture: desktop frontend, FastAPI, PDF extraction, validation, review, storage and export](TE_Procurement_Architecture.svg)
+
+*Architecture overview based on the repository implementation, not a claim of production deployment.*
 - PyMuPDF  
 - Tesseract OCR  
 - Custom heuristic parsing  
@@ -139,7 +147,7 @@ pip install -r ../requirements.txt
 ### Run Backend
 
 ```bash
-uvicorn main:app --reload
+uvicorn api.main:app --reload
 ```
 
 API runs at:
@@ -193,22 +201,25 @@ The diagram summarizes the documented extraction and downstream review workflow;
 
 ---
 
-## 📊 Example Output
+## Example Output
 
-Illustrative synthetic quote data (not an actual supplier document):
+![Illustrative fictional supplier quote and matching structured JSON](TE_Procurement_Synthetic_Extraction.webp)
+
+This synthetic example follows the implemented extraction schema. It is not an actual supplier document, application screenshot, or recorded extraction run. Cost, requester and PO number remain blank at initial extraction for subsequent review.
 
 ```json
 {
-  "supplier": "Example Industrial Supplies",
-  "quote_id": "Q-12345",
-  "total_cost": 152.50,
-  "line_items": [
-    {
-      "part_number": "ABC123",
-      "quantity": 10,
-      "unit_price": 15.25
-    }
-  ]
+  "Quote Number": "26041401",
+  "Date": "2026-04-14",
+  "Supplier": "Example Industrial Supply LLC",
+  "Customer": "Example Manufacturing Co.",
+  "Line Items": [
+    { "Item": "AX-104 Bracket", "Quantity": "10" },
+    { "Item": "BX-220 Spacer", "Quantity": "5" }
+  ],
+  "Cost": "",
+  "Requester": "",
+  "PO Number": ""
 }
 ```
 
